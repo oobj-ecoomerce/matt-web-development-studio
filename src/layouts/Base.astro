@@ -16,6 +16,7 @@ const org = {
   url: `${origin}${base}/`,
   description: 'Ecommerce engineering agency: migrations, performance, custom development and integrations for online stores.',
   email: site.email,
+  ...(site.phone ? { telephone: site.phone } : {}),
   founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder' },
   areaServed: [
     { '@type': 'City', name: 'Gold Coast' },

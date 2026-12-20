@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div>
       <b>{site.name}</b>
       <p>Ecommerce engineering. Face to face on the Gold Coast, in the hinterland and in Brisbane, remote across Australia.</p>
-      <p>{site.email}</p>
+      <p>{site.email}{site.phone && <span> · {site.phone}</span>}</p>
     </div>
     <nav aria-label="Areas we serve">
       <b>Areas</b>

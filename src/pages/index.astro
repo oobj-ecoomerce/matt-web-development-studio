@@ -6,6 +6,7 @@ import { site } from '../config';
 import { Image } from 'astro:assets';
 import workImg from '../assets/work-outofbody.jpg';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formAction = site.formAction || `mailto:${site.email}`;
 
 const services = [
   ['Migrations and replatforming', 'Move between platforms without losing SEO, customers or order history.'],
@@ -86,7 +87,7 @@ const how = [
         </div>
         <div class="bio">
           <p>{site.name} is a Gold Coast agency for businesses that depend on their online store. We meet clients face to face across the Gold Coast, the hinterland and Brisbane, and work remotely with businesses anywhere in Australia, on projects of any size, from a single stubborn bug to a full replatform.</p>
-          <p>The work is led by <b>Matthew de Marillac</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
+          <p>The work is led by <b>{site.founder}</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
           <p class="who"><b>{site.founder}</b><span>Founder</span></p>
         </div>
       </div>
@@ -107,10 +108,9 @@ const how = [
           <div>
             <h2>Tell us what's getting in the way.</h2>
             <p class="lead">Describe the store and the problem. You will hear back from the engineer who would do the work.</p>
-            <p class="direct">hello@example.com.au</p>
+            <p class="direct">{site.email}{site.phone && <span> · {site.phone}</span>}</p>
           </div>
-          <!-- Replace the action with your Formspree / Web3Forms / Netlify endpoint. -->
-          <form action="mailto:hello@example.com.au" method="post" enctype="text/plain">
+          <form action={formAction} method="post" enctype={site.formAction ? undefined : 'text/plain'}>
             <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name" /></div>
             <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
             <div><label for="p">Platform</label>
