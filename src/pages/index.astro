@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+
+const platforms = [
+  { name: 'Shopify', tag: 'Hosted · most popular', body: 'The go-to for many Australian brands. Fast to launch, secure, and it plugs into Afterpay, Zip, Shopify Payments and local couriers out of the box.', best: 'Growing product stores that want less maintenance.' },
+  { name: 'WooCommerce', tag: 'WordPress · open source', body: 'The most widely installed store platform by site count. Total control over design, content and checkout, with a huge plugin ecosystem.', best: 'Content-heavy shops, custom products, and owners who want to own everything.' },
+  { name: 'BigCommerce', tag: 'Hosted · scalable', body: 'Strong built-in features for larger catalogues, B2B pricing and multi-channel selling, without a pile of paid apps.', best: 'Big catalogues and wholesale and retail under one roof.' },
+  { name: 'Squarespace', tag: 'Hosted · design-led', body: 'Beautiful templates and simple commerce for small catalogues. Great when the brand look matters most.', best: 'Makers, studios and boutique shops with a small range.' },
+  { name: 'Wix', tag: 'Hosted · easy start', body: 'A quick, budget-friendly way to get selling, with bookings and online stores in one place.', best: 'Service businesses adding a few products.' },
+  { name: 'Not sure yet?', tag: 'Free advice', body: 'We will compare running costs, fees and growth limits for your products and tell you straight, even when the answer is not what we sell most.', best: 'Book a 30 minute platform chat.' },
+];
+const local = [
+  ['Buy now, pay later', 'Afterpay, Zip and PayPal Pay in 4 set up properly, so they lift orders instead of confusing checkout.'],
+  ['Cards and wallets', 'Stripe, Shopify Payments, Apple Pay and Google Pay, tuned for AUD pricing.'],
+  ['Australian shipping', 'Australia Post, Sendle and StarTrack rates at checkout, with label printing and tracking emails.'],
+  ['GST and accounting', 'GST-inclusive pricing and tax invoices, with sales syncing to Xero or MYOB.'],
+];
+const services = [
+  ['New store builds', 'Custom design, product import, payments, shipping and launch, ready to sell.'],
+  ['Platform migrations', 'Move to a better platform without losing your SEO, customers or order history.'],
+  ['Fixes and speed', 'Slow pages, broken checkouts, plugin clashes. We diagnose and repair.'],
+  ['Ongoing care', 'Monthly updates, backups, security and small improvements, with one person to call.'],
+];
+const steps = [
+  ['Chat', 'A free call about your products, customers and budget.'],
+  ['Plan', 'A fixed-scope quote with platform recommendation and timeline.'],
+  ['Build', 'You see progress weekly on a private preview, never a big surprise.'],
+  ['Launch and grow', 'We launch, train your team, and stay around to improve.'],
+];
+---
+<Base>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f3d33"/><path d="M8 12h16l-1.5 10h-13z" fill="#ff7a59"/><path d="M12 12a4 4 0 0 1 8 0" fill="none" stroke="#f6f1e7" stroke-width="2"/></svg>
+        Shopfront Studio
+      </a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#local">Made for Australia</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a class="btn btn-primary" href="#contact">Get a quote</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap grid">
+        <div>
+          <span class="eyebrow">Ecommerce developers · Australia</span>
+          <h1>Online stores that <em>actually sell</em>, built for Aussie small business.</h1>
+          <p class="lead">We design, build and look after online shops on the platforms Australian businesses use most, with local payments, shipping and GST sorted from day one.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Start your store</a>
+            <a class="btn btn-ghost" href="#platforms">Compare platforms</a>
+          </div>
+          <div class="proof">
+            <div><b>5</b>platforms we build on</div>
+            <div><b>Fixed</b>price quotes</div>
+            <div><b>1</b>local team to call</div>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="mock-hero">Summer range is live</div>
+            <div class="mock-grid">
+              <div class="mock-card"><div></div><b>Linen tote</b>$49 AUD</div>
+              <div class="mock-card"><div></div><b>Clay mug</b>$32 AUD</div>
+              <div class="mock-card"><div></div><b>Beeswax wrap</b>$18 AUD</div>
+            </div>
+            <div class="mock-pay"><span class="chip">Afterpay</span><span class="chip">Zip</span><span class="chip">Apple Pay</span><span class="chip">Free AusPost over $100</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="platforms" id="platforms">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Platforms</span>
+          <h2>The right platform, not just the one we like.</h2>
+          <p>Most Australian online stores run on a handful of platforms. We work across them, so our advice is based on your business.</p>
+        </div>
+        <div class="cards">
+          {platforms.map(p => (
+            <article class="card">
+              <span class="tag">{p.tag}</span>
+              <h3>{p.name}</h3>
+              <p>{p.body}</p>
+              <p class="best"><b>Best for:</b> {p.best}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="local" id="local">
+      <div class="wrap local-grid">
+        <div>
+          <span class="eyebrow">Made for Australia</span>
+          <h2>The local details that trip up overseas templates.</h2>
+          <p class="lead" style="margin-top:16px">A store that works in the US can still frustrate Australian shoppers. We handle the bits that matter here.</p>
+        </div>
+        <ul>
+          {local.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Services</span>
+          <h2>From first launch to long-term growth.</h2>
+        </div>
+        <div class="svc">
+          {services.map(([t, d], i) => (
+            <article class="card"><div class="num">0{i + 1}</div><h3>{t}</h3><p>{d}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">How it works</span>
+          <h2>Simple, clear, and no jargon.</h2>
+        </div>
+        <div class="steps">
+          {steps.map(([t, d]) => <div class="step"><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="box">
+          <div>
+            <span class="eyebrow" style="color:var(--mint)">Let's talk</span>
+            <h2>Tell us about your shop.</h2>
+            <p class="lead" style="margin-top:16px">Share a few details and we will reply within one business day with next steps. No pressure, no jargon.</p>
+          </div>
+          <!-- Replace the action with your Formspree / Web3Forms / Netlify endpoint. -->
+          <form action="mailto:hello@example.com.au" method="post" enctype="text/plain">
+            <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name" /></div>
+            <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
+            <div><label for="p">Platform</label>
+              <select id="p" name="platform"><option>Not sure yet</option><option>Shopify</option><option>WooCommerce</option><option>BigCommerce</option><option>Squarespace</option><option>Wix</option></select></div>
+            <div><label for="m">What do you need?</label><textarea id="m" name="message"></textarea></div>
+            <button class="btn btn-primary" type="submit">Send enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} Shopfront Studio. Proudly Australian.</span>
+      <span>hello@example.com.au</span>
+    </div>
+  </footer>
+</Base>
