@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const rows = [
   ['Shopify','Hosted','Launching fast with low maintenance','Wide app store, strong checkout, Afterpay and Zip built in','Monthly plan plus app and transaction fees'],
@@ -26,6 +27,7 @@ const faqs = [
       <nav aria-label="Main"><ul>
         <li><a href="#why">What we do</a></li>
         <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a class="btn btn-primary" href="#contact">Get a free quote</a></li>
@@ -121,6 +123,21 @@ const faqs = [
           </table>
         </div>
         <p class="note">Plans and fees change. We confirm current pricing for your situation in your quote.</p>
+      </div>
+    </section>
+
+    <section id="work" style="padding-top:0">
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">Our work</span><h2>Built for real Australian shops.</h2></div>
+        <a class="work" href="https://outofbody.com.au" target="_blank" rel="noopener">
+          <img src={`${base}/work-outofbody.jpg`} alt="Out of Body Jewellery online store homepage" width="1280" height="800" loading="lazy" />
+          <div>
+            <span class="pill">WooCommerce</span>
+            <h3>Out of Body Jewellery</h3>
+            <p>A body jewellery store with a large catalogue, Afterpay, Apple Pay and Google Pay, and shipping to four countries.</p>
+            <span class="more">Visit the store →</span>
+          </div>
+        </a>
       </div>
     </section>
 
