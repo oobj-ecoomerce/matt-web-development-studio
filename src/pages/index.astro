@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Photos from '../components/Photos.astro';
 import { site } from '../config';
 import { Image } from 'astro:assets';
 import workImg from '../assets/work-outofbody.jpg';
@@ -38,6 +39,8 @@ const how = [
       </div>
     </section>
 
+    <Photos />
+
     <section id="services">
       <div class="wrap">
         <div class="head"><span class="eyebrow">Services</span><h2>What we do</h2></div>
@@ -45,6 +48,7 @@ const how = [
           {services.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
         </div>
         <p class="plats"><b>Platforms:</b> Shopify, WooCommerce, Magento and BigCommerce are our regulars, but we are platform agnostic. If it sells online, chances are we can work with it.</p>
+        <p class="plats woo"><b>WooCommerce is our specialty.</b> We are contributors to the WooCommerce open source project, with code <a class="textlink" href="https://github.com/woocommerce/woocommerce/pull/70310" target="_blank" rel="noopener">merged into WooCommerce core</a>, and extensive experience building and maintaining WooCommerce stores.</p>
       </div>
     </section>
 
@@ -87,7 +91,7 @@ const how = [
         </div>
         <div class="bio">
           <p>{site.name} is a Gold Coast agency for businesses that depend on their online store. We meet clients face to face across the Gold Coast, the hinterland and Brisbane, and work remotely with businesses anywhere in Australia, on projects of any size, from a single stubborn bug to a full replatform.</p>
-          <p>The work is led by <b>{site.founder}</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
+          <p>The work is led by <b>{site.founder}</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own, and has contributed code to WooCommerce itself. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
           <p class="who"><b>{site.founder}</b><span>Founder</span></p>
         </div>
       </div>

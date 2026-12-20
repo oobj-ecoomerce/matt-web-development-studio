@@ -15,6 +15,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         {site.areas.map(a => <li><a href={`${base}/${a.slug}/`}>Ecommerce developer, {a.name}</a></li>)}
       </ul>
     </nav>
-    <p class="copy">© {new Date().getFullYear()} {site.name}</p>
+    <p class="copy">© {new Date().getFullYear()} {site.name}<span class="credits"> · Photos: <a href="https://commons.wikimedia.org/wiki/File:Natural_Bridge,_Springbrook_National_Park_06.jpg" target="_blank" rel="noopener">Natural Bridge, Springbrook</a> (Aliceinthealice, CC0); <a href="https://commons.wikimedia.org/wiki/File:Gold_Coast_(136025365).jpeg" target="_blank" rel="noopener">Surfers Paradise at dawn</a> by Shav Bird, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped and resized.</span></p>
   </div>
 </footer>
