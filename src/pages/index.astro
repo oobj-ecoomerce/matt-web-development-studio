@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const services = [
-  ['Migrations and replatforming', 'Move to Shopify, WooCommerce, Magento or BigCommerce without losing SEO, customers or order history.'],
+  ['Migrations and replatforming', 'Move between platforms without losing SEO, customers or order history.'],
   ['Performance and Core Web Vitals', 'Faster pages, caching and cleaner themes, measured before and after.'],
   ['Custom development', 'Themes, plugins and extensions built to your requirements, not bent around a template.'],
   ['Integrations', 'Connect your store to accounting (Xero, MYOB), inventory, shipping, payments and ERP.'],
@@ -36,7 +36,7 @@ const how = [
     <section class="hero">
       <div class="wrap">
         <h1>Ecommerce engineering for businesses that run on their store.</h1>
-        <p class="lead">We fix, speed up, integrate and extend online stores on Shopify, WooCommerce, Magento and BigCommerce. Senior engineers, direct access, for Australian businesses of any size.</p>
+        <p class="lead">We fix, speed up, integrate and extend online stores, on whichever platform you run. Senior engineers, direct access, for Australian businesses of any size.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#contact">Tell us what you need</a>
           <a class="btn btn-ghost" href="#work">See our work</a>
@@ -50,7 +50,7 @@ const how = [
         <div class="list">
           {services.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
         </div>
-        <p class="plats"><b>Platforms:</b> Shopify · WooCommerce · Magento · BigCommerce. Already on Squarespace, Wix or an older platform like Zen Cart? We migrate stores that have outgrown them.</p>
+        <p class="plats"><b>Platforms:</b> Shopify, WooCommerce, Magento and BigCommerce are our regulars, but we are platform agnostic. If it sells online, chances are we can work with it.</p>
       </div>
     </section>
 
@@ -66,9 +66,11 @@ const how = [
             <span class="more">Visit the store →</span>
           </div>
         </a>
-        <a class="proof" href="https://www.freelancer.in/u/mattmarillac" target="_blank" rel="noopener">
-          <b>5.0 ★★★★★</b> on Freelancer · 6 reviews · 100% on time, 100% on budget
-        </a>
+        <div class="quotes">
+          <blockquote>“Lightning fast results! We were super impressed with his quick turnaround and great communication throughout the process. Walked us through everything!”<cite>Online store client</cite></blockquote>
+          <blockquote>“Was so great the first time, hired Matthew again! Outstanding freelancer who works really, really quickly!”<cite>Repeat client</cite></blockquote>
+          <blockquote>“A++, responsive and experienced Laravel developer. Highly recommended for any PHP or Laravel projects. Will do business again with this developer.”<cite>Development client</cite></blockquote>
+        </div>
       </div>
     </section>
 
