@@ -1,6 +1,30 @@
 ---
-const { title = 'Shopfront Studio | Ecommerce engineering agency, Australia', description = 'Senior ecommerce engineers for Australian businesses of any size. Migrations, performance, custom development and integrations, on any ecommerce platform.' } = Astro.props;
+import { site } from '../config';
+const { title, description, image = 'work-outofbody.jpg', schema = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const path = Astro.url.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, origin).href;
+const ogImage = `${origin}${base}/${image}`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${origin}${base}/#business`,
+  name: site.name,
+  url: `${origin}${base}/`,
+  description: 'Ecommerce engineering agency: migrations, performance, custom development and integrations for online stores.',
+  email: site.email,
+  founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder' },
+  areaServed: [
+    { '@type': 'City', name: 'Gold Coast' },
+    { '@type': 'City', name: 'Brisbane' },
+    { '@type': 'AdministrativeArea', name: 'Gold Coast Hinterland, Queensland' },
+    { '@type': 'Country', name: 'Australia' },
+  ],
+  knowsAbout: ['Ecommerce development', 'Shopify', 'WooCommerce', 'Magento', 'BigCommerce', 'Website performance', 'Ecommerce migrations'],
+};
+const graph = [org, ...schema];
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -9,12 +33,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#5a46ff" />
+    <meta name="geo.region" content="AU-QLD" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <slot />

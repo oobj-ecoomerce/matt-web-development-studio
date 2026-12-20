@@ -1,0 +1,50 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+const { slug, area, title, description, h1, intro, points, suburbs, closing } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const url = `${origin}${base}/${slug}/`;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: `Ecommerce development in ${area}`, serviceType: 'Ecommerce development', provider: { '@id': `${origin}${base}/#business` }, areaServed: { '@type': 'Place', name: area }, url },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}${base}/` },
+    { '@type': 'ListItem', position: 2, name: `Ecommerce developer, ${area}`, item: url },
+  ] },
+];
+const others = site.areas.filter(a => a.slug !== slug);
+---
+<Base title={title} description={description} schema={schema}>
+  <Header />
+  <main>
+    <section class="hero page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}/`}>Home</a> / <span>{area}</span></nav>
+        <h1>{h1}</h1>
+        <div class="lead-stack">{intro.map((p) => <p class="lead">{p}</p>)}</div>
+        <div class="cta"><a class="btn btn-primary" href={`${base}/#contact`}>Tell us what you need</a></div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">How we help</span><h2>What that looks like in {area}</h2></div>
+        <div class="list">
+          {points.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
+        </div>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="wrap about">
+        <div><span class="eyebrow">Areas</span><h2>Where we work</h2></div>
+        <div class="bio">
+          <p>{closing}</p>
+          <ul class="areas">{suburbs.map((s) => <li>{s}</li>)}</ul>
+          <p>Also see: {others.map((a, i) => <span><a class="textlink" href={`${base}/${a.slug}/`}>ecommerce developer, {a.name}</a>{i < others.length - 1 ? ' · ' : ''}</span>)}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

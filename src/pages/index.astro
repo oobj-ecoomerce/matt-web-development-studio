@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const services = [
@@ -16,27 +19,15 @@ const how = [
   ['Built to last', 'Code review, testing and careful releases, so changes to a live store do not break it.'],
 ];
 ---
-<Base>
-  <header class="nav">
-    <div class="wrap">
-      <a class="logo" href="#top">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5a46ff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M9 12.5h14l-1.4 9.5H10.4z" fill="#fff"/><path d="M12.5 12.5a3.5 3.5 0 0 1 7 0" fill="none" stroke="#fff" stroke-width="2"/></svg>
-        Shopfront Studio
-      </a>
-      <nav aria-label="Main"><ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a class="btn btn-primary" href="#contact">Get in touch</a></li>
-      </ul></nav>
-    </div>
-  </header>
+<Base title={`Ecommerce Developers Gold Coast & Brisbane | ${site.name}`} description="Senior ecommerce engineers on the Gold Coast, serving Brisbane, the hinterland and Australia. Migrations, performance, custom development and integrations.">
+  <Header />
 
   <main id="top">
     <section class="hero">
       <div class="wrap">
+        <span class="eyebrow">Gold Coast · Brisbane · Australia-wide</span>
         <h1>Ecommerce engineering for businesses that run on their store.</h1>
-        <p class="lead">We fix, speed up, integrate and extend online stores, on whichever platform you run. Senior engineers, direct access, for Australian businesses of any size.</p>
+        <p class="lead">We fix, speed up, integrate and extend online stores, on whichever platform you run. Senior engineers, direct access, for Gold Coast, Brisbane and Australian businesses of any size.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#contact">Tell us what you need</a>
           <a class="btn btn-ghost" href="#work">See our work</a>
@@ -74,6 +65,17 @@ const how = [
       </div>
     </section>
 
+    <section id="areas" class="alt">
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">Where we work</span><h2>Local to the Gold Coast, open to everyone</h2></div>
+        <div class="where">
+          <a href={`${base}/gold-coast/`}><h3>Gold Coast</h3><p>Ecommerce development for Coast retailers, makers and brands, from Coolangatta to Coomera.</p><span>Gold Coast →</span></a>
+          <a href={`${base}/gold-coast-hinterland/`}><h3>Gold Coast hinterland</h3><p>Online stores for hinterland producers, markets and tourism businesses.</p><span>Hinterland →</span></a>
+          <a href={`${base}/brisbane/`}><h3>Brisbane</h3><p>Replatforming, B2B and integrations for Brisbane businesses of any size.</p><span>Brisbane →</span></a>
+        </div>
+      </div>
+    </section>
+
     <section id="about">
       <div class="wrap about">
         <div>
@@ -81,9 +83,9 @@ const how = [
           <h2>Experienced engineers, close to the work.</h2>
         </div>
         <div class="bio">
-          <p>Shopfront Studio is an agency for businesses that depend on their online store. We take on projects of any size, from a single stubborn bug to a full replatform.</p>
+          <p>{site.name} is a Gold Coast agency for businesses that depend on their online store. We work with clients across Brisbane, the hinterland and Australia, on projects of any size, from a single stubborn bug to a full replatform.</p>
           <p>The work is led by <b>Matthew de Marillac</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
-          <p class="who"><b>Matthew de Marillac</b><span>Founder</span></p>
+          <p class="who"><b>{site.founder}</b><span>Founder</span></p>
         </div>
       </div>
     </section>
@@ -119,10 +121,5 @@ const how = [
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <span>© {new Date().getFullYear()} Shopfront Studio</span>
-      <span>hello@example.com.au</span>
-    </div>
-  </footer>
+  <Footer />
 </Base>
