@@ -122,3 +122,20 @@ footer .foot .copy{grid-column:1/-1;max-width:none}
 .work.plain:hover{box-shadow:none}
 .work.plain h3{font-size:1.3rem}
 .work.plain p{margin-bottom:0;max-width:62ch}
+
+/* Page transitions (View Transitions API, driven by Astro's client router).
+   The header stays put; the page content and footer fade and drift in. */
+.nav{view-transition-name:site-nav}
+main{view-transition-name:page}
+footer{view-transition-name:site-foot}
+@keyframes page-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes page-in{from{opacity:0;transform:translateY(16px)}}
+::view-transition-group(site-nav){z-index:10;animation:none}
+::view-transition-old(site-nav){display:none}
+::view-transition-new(site-nav){animation:none}
+::view-transition-group(page),::view-transition-group(site-foot){animation:none}
+::view-transition-old(page),::view-transition-old(site-foot){animation:150ms cubic-bezier(.4,0,1,1) both page-out}
+::view-transition-new(page),::view-transition-new(site-foot){animation:300ms cubic-bezier(0,0,.2,1) 90ms both page-in}
+@media (prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
