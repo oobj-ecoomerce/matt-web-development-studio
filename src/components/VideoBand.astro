@@ -1,33 +1,65 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<div class="vband" aria-hidden="true">
-  <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" data-poster={`${base}/hero-poster.webp`} data-vband>
+<div class="vband">
+  <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" data-poster={`${base}/hero-poster.webp`} data-vband>
     <source src={`${base}/hero-loop.mp4`} type="video/mp4" />
     <source src={`${base}/hero-loop.webm`} type="video/webm" />
   </video>
+  <button type="button" class="vctl" data-vctl aria-label="Play background video" aria-pressed="false">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+    <span class="lbl" data-vlabel>Play</span>
+  </button>
 </div>
 
 <script>
   const v = document.querySelector<HTMLVideoElement>('[data-vband]');
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const conn = (navigator as any).connection;
-  const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-  if (v) {
+  const btn = document.querySelector<HTMLButtonElement>('[data-vctl]');
+  const label = document.querySelector<HTMLElement>('[data-vlabel]');
+  if (v && btn && label) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const conn = (navigator as any).connection;
+    const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+    let allowed = !calm && !saver; // may we start playback without being asked?
+    let onScreen = false;
+
+    const sync = () => {
+      const playing = !v.paused;
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+      label.textContent = playing ? 'Pause' : 'Play';
+    };
+    const tryPlay = () => v.play().catch(() => {}).finally(sync);
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+
     // Fetch the poster shortly before the band scrolls into view.
     new IntersectionObserver((entries, obs) => {
       if (entries[0].isIntersecting) { v.poster = v.dataset.poster || ''; obs.disconnect(); }
     }, { rootMargin: '600px' }).observe(v);
-  }
-  if (v && !calm && !saver) {
-    // Only download and play while the band is on screen.
+
+    // Play while on screen (if allowed), pause when scrolled away.
     new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+      onScreen = entries[0].isIntersecting;
+      if (onScreen && allowed) tryPlay(); else if (!onScreen) v.pause();
     }, { threshold: 0.15 }).observe(v);
+
+    btn.addEventListener('click', () => {
+      if (v.paused) { allowed = true; tryPlay(); } else { allowed = false; v.pause(); }
+    });
+    sync();
   }
 </script>
 
 <style>
   .vband{position:relative;height:clamp(320px,44vw,620px);overflow:hidden;background:#2a2147}
   video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .vctl{position:absolute;z-index:2;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(11,18,32,.55);backdrop-filter:blur(8px);color:#fff;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+  .vctl:hover{background:rgba(11,18,32,.8)}
+  .vctl svg{width:18px;height:18px}
+  .vctl .i-pause{display:none}
+  .vctl.is-playing .i-pause{display:block}
+  .vctl.is-playing .i-play{display:none}
 </style>
