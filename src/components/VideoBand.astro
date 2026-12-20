@@ -18,10 +18,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const btn = document.querySelector<HTMLButtonElement>('[data-vctl]');
   const label = document.querySelector<HTMLElement>('[data-vlabel]');
   if (v && btn && label) {
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const conn = (navigator as any).connection;
     const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-    // Plays for everyone by default (the Pause button is always visible). Only data-saver connections start paused.
-    let allowed = !saver;
+    // Autoplay unless the visitor prefers reduced motion or is on a data-saver connection; the button can always start or stop it.
+    let allowed = !calm && !saver;
     let onScreen = false;
 
     const sync = () => {
