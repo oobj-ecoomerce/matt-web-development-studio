@@ -1,5 +1,6 @@
 ---
 import { site } from '../config';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 const { title, description, image = 'work-outofbody.jpg', schema = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
@@ -48,9 +49,8 @@ const graph = [org, ...schema];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <style set:html={`@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(${interUrl}) format("woff2")}@font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}`} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
