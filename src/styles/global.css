@@ -109,3 +109,12 @@ footer .foot{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:s
 @media(max-width:700px){footer .foot{grid-template-columns:1fr}}
 
 .plats.woo{margin-top:14px;border-top:0;padding-top:0}
+
+.hero.sub{padding:88px 0 32px}
+.hero.sub h1{font-size:clamp(2rem,4.2vw,3rem)}
+.nav a[aria-current=page]:not(.btn){color:var(--brand)}
+.ctaband{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .foot{grid-template-columns:1.4fr .7fr 1fr}
+@media(max-width:700px){footer .foot{grid-template-columns:1fr}}
+footer .foot .copy{grid-column:1/-1;max-width:none}
+.hero.sub + section{padding-top:24px}

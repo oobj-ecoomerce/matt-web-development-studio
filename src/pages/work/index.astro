@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../config';
+import { Image } from 'astro:assets';
+import workImg from '../../assets/work-outofbody.jpg';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title={`Our Work: Australian Ecommerce Stores | ${site.name}`} description="Selected ecommerce work and client reviews, including Out of Body Jewellery, a WooCommerce store shipping to four countries.">
+  <Header />
+
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>Built for real Australian shops</h1>
+        <p class="lead">Selected work and what clients say.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <a class="work" href="https://outofbody.com.au" target="_blank" rel="noopener">
+          <Image src={workImg} widths={[480, 720, 1100]} sizes="(max-width: 860px) 90vw, 620px" format="webp" quality={72} alt="Out of Body Jewellery online store homepage" loading="lazy" decoding="async" />
+          <div>
+            <span class="pill">WooCommerce</span>
+            <h3>Out of Body Jewellery</h3>
+            <p>A body jewellery store with a large catalogue, Afterpay, Apple Pay and Google Pay, and shipping to four countries.</p>
+            <span class="more">Visit the store →</span>
+          </div>
+        </a>
+        <div class="quotes">
+          <blockquote>“Lightning fast results! We were super impressed with his quick turnaround and great communication throughout the process. Walked us through everything!”<cite>Online store client</cite></blockquote>
+          <blockquote>“Was so great the first time, hired Matthew again! Outstanding freelancer who works really, really quickly!”<cite>Repeat client</cite></blockquote>
+          <blockquote>“A++, responsive and experienced Laravel developer. Highly recommended for any PHP or Laravel projects. Will do business again with this developer.”<cite>Development client</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Base>

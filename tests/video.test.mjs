@@ -138,6 +138,41 @@ for (const [name, type] of Object.entries(engines)) {
   });
 }
 
+for (const [name, type] of Object.entries(engines)) {
+  test(`pages navigate without a reload in ${name}`, async () => {
+    const browser = await type.launch();
+    const { context, page, errors } = await open(browser);
+    try {
+      await page.evaluate(() => { window.__spa = 'still-here'; });
+      const pages = [['Services', 'services', /services/i], ['Work', 'work', /real Australian shops/i], ['About', 'about', /Experienced engineers/i], ['Contact', 'contact', /getting in the way/i]];
+      for (const [label, slug, heading] of pages) {
+        await page.locator('header.nav').getByRole('link', { name: label, exact: true }).first().click().catch(async () => { await page.locator('header.nav a.btn').click(); });
+        await page.waitForURL(new RegExp(`/${slug}/$`));
+        await page.waitForFunction((re) => new RegExp(re, 'i').test(document.querySelector('main').innerText), heading.source);
+        assert.equal(await page.evaluate(() => window.__spa), 'still-here', `${slug}: full page reload happened`);
+      }
+      await page.goBack();
+      await page.waitForURL(/\/about\/$/);
+      await page.locator('header.nav').getByRole('link', { name: 'Services', exact: true }).click();
+      await page.waitForURL(/\/services\/$/);
+      await page.locator('a.logo').click();
+      await page.waitForURL((u) => !/\/(services|work|about|contact)\/$/.test(u.pathname));
+      assert.equal(await page.evaluate(() => window.__spa), 'still-here', 'reloaded returning home');
+      await page.evaluate(() => { const b = document.querySelector('.vband'); window.scrollTo(0, b.offsetTop - 120); });
+      await waitPlaying(page, 10000);
+      assert.deepEqual(errors, [], 'page errors: ' + errors.join(' | '));
+    } finally { await context.close(); await browser.close(); }
+  });
+}
+
+test('every page is served with a title and canonical', async () => {
+  for (const p of ['', 'services/', 'work/', 'about/', 'contact/', 'gold-coast/', 'brisbane/', 'gold-coast-hinterland/']) {
+    const html = await (await fetch(URL_ + p)).text();
+    assert.match(html, /<title>[^<]{20,}<\/title>/, p);
+    assert.match(html, /rel="canonical"/, p);
+  }
+});
+
 test('video files are served', async () => {
   for (const f of ['hero-loop.mp4', 'hero-loop.webm', 'hero-poster.webp']) {
     const r = await fetch(URL_ + f, { headers: { Range: 'bytes=0-99' } });

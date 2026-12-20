@@ -9,6 +9,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>Ecommerce engineering. Face to face on the Gold Coast, in the hinterland and in Brisbane, remote across Australia.</p>
       <p>{site.email}{site.phone && <span> · {site.phone}</span>}</p>
     </div>
+    <nav aria-label="Pages">
+      <b>Pages</b>
+      <ul>
+        {[['services', 'Services'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']].map(([s, l]) => <li><a href={`${base}/${s}/`}>{l}</a></li>)}
+      </ul>
+    </nav>
     <nav aria-label="Areas we serve">
       <b>Areas</b>
       <ul>

@@ -4,19 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import VideoBand from '../components/VideoBand.astro';
 import { site } from '../config';
-import { Image } from 'astro:assets';
-import workImg from '../assets/work-outofbody.jpg';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const formAction = site.formAction || `mailto:${site.email}`;
-
-const services = [
-  ['Migrations and replatforming', 'Move between platforms without losing SEO, customers or order history.'],
-  ['Performance and Core Web Vitals', 'Faster pages, caching and cleaner themes, measured before and after.'],
-  ['Custom development', 'Themes, plugins and extensions built to your requirements, not bent around a template.'],
-  ['Integrations', 'Connect your store to accounting (Xero, MYOB), inventory, shipping, payments and ERP.'],
-  ['Audits and rescue', 'Broken checkout, plugin conflicts, security issues. We find the cause and fix it properly.'],
-  ['Ongoing engineering', 'A senior engineer on call for updates, improvements and the problems that come up.'],
-];
 const how = [
   ['Direct engineering access', 'You talk to the person doing the work. Straight answers on what is possible and what is worth doing.'],
   ['Clear scope and next steps', 'We agree priorities up front and you see working changes as they happen.'],
@@ -26,48 +14,26 @@ const how = [
 <Base title={`Ecommerce Developers Gold Coast & Brisbane | ${site.name}`} description="Senior ecommerce engineers on the Gold Coast, serving Brisbane, the hinterland and Australia. Migrations, performance, custom development and integrations.">
   <Header />
 
-  <main id="top">
+  <main>
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow">Gold Coast · Brisbane · Australia-wide</span>
         <h1>Ecommerce engineering for businesses that run on their store.</h1>
         <p class="lead">We fix, speed up, integrate and extend online stores, on whichever platform you run. Senior engineers, direct access, for Gold Coast, Brisbane and Australian businesses of any size.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#contact">Tell us what you need</a>
-          <a class="btn btn-ghost" href="#work">See our work</a>
+          <a class="btn btn-primary" href={`${base}/contact/`}>Tell us what you need</a>
+          <a class="btn btn-ghost" href={`${base}/work/`}>See our work</a>
         </div>
       </div>
     </section>
 
     <VideoBand />
 
-    <section id="services">
+    <section class="alt">
       <div class="wrap">
-        <div class="head"><span class="eyebrow">Services</span><h2>What we do</h2></div>
-        <div class="list">
-          {services.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
-        </div>
-        <p class="plats"><b>Platforms:</b> Shopify, WooCommerce, Magento and BigCommerce are our regulars, but we are platform agnostic. If it sells online, chances are we can work with it.</p>
-        <p class="plats woo"><b>WooCommerce is our specialty.</b> We are contributors to the WooCommerce open source project, with code <a class="textlink" href="https://github.com/woocommerce/woocommerce/pull/70310" target="_blank" rel="noopener">merged into WooCommerce core</a>, and extensive experience building and maintaining WooCommerce stores.</p>
-      </div>
-    </section>
-
-    <section id="work" class="alt">
-      <div class="wrap">
-        <div class="head"><span class="eyebrow">Work</span><h2>Built for real Australian shops</h2></div>
-        <a class="work" href="https://outofbody.com.au" target="_blank" rel="noopener">
-          <Image src={workImg} widths={[480, 720, 1100]} sizes="(max-width: 860px) 90vw, 620px" format="webp" quality={72} alt="Out of Body Jewellery online store homepage" loading="lazy" decoding="async" />
-          <div>
-            <span class="pill">WooCommerce</span>
-            <h3>Out of Body Jewellery</h3>
-            <p>A body jewellery store with a large catalogue, Afterpay, Apple Pay and Google Pay, and shipping to four countries.</p>
-            <span class="more">Visit the store →</span>
-          </div>
-        </a>
-        <div class="quotes">
-          <blockquote>“Lightning fast results! We were super impressed with his quick turnaround and great communication throughout the process. Walked us through everything!”<cite>Online store client</cite></blockquote>
-          <blockquote>“Was so great the first time, hired Matthew again! Outstanding freelancer who works really, really quickly!”<cite>Repeat client</cite></blockquote>
-          <blockquote>“A++, responsive and experienced Laravel developer. Highly recommended for any PHP or Laravel projects. Will do business again with this developer.”<cite>Development client</cite></blockquote>
+        <div class="head"><span class="eyebrow">Working together</span><h2>Clear from the first conversation</h2></div>
+        <div class="how">
+          {how.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
         </div>
       </div>
     </section>
@@ -83,46 +49,10 @@ const how = [
       </div>
     </section>
 
-    <section id="about">
-      <div class="wrap about">
-        <div>
-          <span class="eyebrow">About</span>
-          <h2>Experienced engineers, close to the work.</h2>
-        </div>
-        <div class="bio">
-          <p>{site.name} is a Gold Coast agency for businesses that depend on their online store. We meet clients face to face across the Gold Coast, the hinterland and Brisbane, and work remotely with businesses anywhere in Australia, on projects of any size, from a single stubborn bug to a full replatform.</p>
-          <p>The work is led by <b>{site.founder}</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own, and has contributed code to WooCommerce itself. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
-          <p class="who"><b>{site.founder}</b><span>Founder</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="alt">
-      <div class="wrap">
-        <div class="head"><span class="eyebrow">Working together</span><h2>Clear from the first conversation</h2></div>
-        <div class="how">
-          {how.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact">
-          <div>
-            <h2>Tell us what's getting in the way.</h2>
-            <p class="lead">Describe the store and the problem. You will hear back from the engineer who would do the work.</p>
-            <p class="direct">{site.email}{site.phone && <span> · {site.phone}</span>}</p>
-          </div>
-          <form action={formAction} method="post" enctype={site.formAction ? undefined : 'text/plain'}>
-            <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name" /></div>
-            <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
-            <div><label for="p">Platform</label>
-              <select id="p" name="platform"><option>Not sure</option><option>Shopify</option><option>WooCommerce</option><option>Magento</option><option>BigCommerce</option><option>Other</option></select></div>
-            <div><label for="m">What do you need?</label><textarea id="m" name="message"></textarea></div>
-            <button class="btn btn-primary" type="submit">Send</button>
-          </form>
-        </div>
+    <section>
+      <div class="wrap ctaband">
+        <h2>Tell us what's getting in the way.</h2>
+        <a class="btn btn-primary" href={`${base}/contact/`}>Get in touch</a>
       </div>
     </section>
   </main>

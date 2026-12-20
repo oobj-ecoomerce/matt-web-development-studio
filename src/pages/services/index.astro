@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const services = [
+  ['Migrations and replatforming', 'Move between platforms without losing SEO, customers or order history.'],
+  ['Performance and Core Web Vitals', 'Faster pages, caching and cleaner themes, measured before and after.'],
+  ['Custom development', 'Themes, plugins and extensions built to your requirements, not bent around a template.'],
+  ['Integrations', 'Connect your store to accounting (Xero, MYOB), inventory, shipping, payments and ERP.'],
+  ['Audits and rescue', 'Broken checkout, plugin conflicts, security issues. We find the cause and fix it properly.'],
+  ['Ongoing engineering', 'A senior engineer on call for updates, improvements and the problems that come up.'],
+];
+---
+<Base title={`Ecommerce Development Services | ${site.name}`} description="Ecommerce migrations, performance, custom development, integrations and audits for Australian online stores. Shopify, WooCommerce, Magento, BigCommerce and more.">
+  <Header />
+
+  <main>
+    <section class="hero sub">
+      <div class="wrap">
+        <h1>Ecommerce engineering services</h1>
+        <p class="lead">Migrations, speed, custom development and integrations, on whichever platform you run.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="list">
+          {services.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
+        </div>
+        <p class="plats"><b>Platforms:</b> Shopify, WooCommerce, Magento and BigCommerce are our regulars, but we are platform agnostic. If it sells online, chances are we can work with it.</p>
+        <p class="plats woo"><b>WooCommerce is our specialty.</b> We are contributors to the WooCommerce open source project, with code <a class="textlink" href="https://github.com/woocommerce/woocommerce/pull/70310" target="_blank" rel="noopener">merged into WooCommerce core</a>, and extensive experience building and maintaining WooCommerce stores.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Base>

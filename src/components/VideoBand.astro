@@ -16,47 +16,61 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   // Plays whenever the band is on screen, whatever the visitor's motion, power or data settings.
   // The only thing a page cannot override is a browser that flatly refuses autoplay (for example
   // iOS Low Power Mode). In that case the first tap, click or key press anywhere starts it.
-  const v = document.querySelector<HTMLVideoElement>('[data-vband]');
-  const wrap = document.querySelector<HTMLElement>('[data-vwrap]');
-  const btn = document.querySelector<HTMLButtonElement>('[data-vctl]');
-  if (v && wrap && btn) {
+  // Pages swap without a reload (client router), so this runs on every page-load and cleans up before each swap.
+  let cleanup: (() => void) | undefined;
+
+  function init() {
+    cleanup?.(); cleanup = undefined;
+    const v = document.querySelector<HTMLVideoElement>('[data-vband]');
+    const wrap = document.querySelector<HTMLElement>('[data-vwrap]');
+    const btn = document.querySelector<HTMLButtonElement>('[data-vctl]');
+    if (!v || !wrap || !btn) return;
+
     let onScreen = false;
     let userPaused = false;
     let armed = false;
+    let reveal: number | undefined;
     const gestures = ['touchend', 'pointerup', 'click', 'keydown'] as const;
 
     v.muted = true;        // Safari wants the property as well as the attribute
     v.playsInline = true;
 
     // The Pause button only appears once the video has been playing for 5 seconds.
-    let reveal: number | undefined;
     const hide = () => { window.clearTimeout(reveal); btn.hidden = true; };
     const sync = () => { if (v.paused) hide(); };
-    v.addEventListener('playing', () => { window.clearTimeout(reveal); reveal = window.setTimeout(() => { if (!v.paused) btn.hidden = false; }, 5000); });
+    const onPlaying = () => { window.clearTimeout(reveal); reveal = window.setTimeout(() => { if (!v.paused) btn.hidden = false; }, 5000); };
     const onGesture = () => { if (onScreen && !userPaused) attempt(); };
     const disarm = () => { gestures.forEach((g) => window.removeEventListener(g, onGesture)); armed = false; };
     const arm = () => { if (!armed) { gestures.forEach((g) => window.addEventListener(g, onGesture, { passive: true })); armed = true; } };
     const attempt = (): void => { v.play().then(() => { disarm(); sync(); }, () => { arm(); sync(); }); };
 
+    v.addEventListener('playing', onPlaying);
     v.addEventListener('play', sync);
     v.addEventListener('pause', sync);
 
     // Fetch the poster shortly before the band scrolls into view.
-    new IntersectionObserver((entries, obs) => {
+    const posterIO = new IntersectionObserver((entries, obs) => {
       if (entries[0].isIntersecting) { v.poster = v.dataset.poster || ''; obs.disconnect(); }
-    }, { rootMargin: '600px' }).observe(v);
+    }, { rootMargin: '600px' });
+    posterIO.observe(v);
 
     // Play while on screen, pause when scrolled away to save battery.
-    new IntersectionObserver((entries) => {
+    const playIO = new IntersectionObserver((entries) => {
       onScreen = entries[0].isIntersecting;
       if (onScreen) { if (!userPaused) attempt(); } else { v.pause(); }
-    }, { threshold: 0.15 }).observe(v);
+    }, { threshold: 0.15 });
+    playIO.observe(v);
 
     // Pause button. Tapping the video afterwards resumes it (there is deliberately no Play button).
     btn.addEventListener('click', (e) => { e.stopPropagation(); userPaused = true; v.pause(); });
     wrap.addEventListener('click', () => { if (userPaused && v.paused) { userPaused = false; attempt(); } });
     sync();
+
+    cleanup = () => { posterIO.disconnect(); playIO.disconnect(); disarm(); hide(); v.pause(); };
   }
+
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => { cleanup?.(); cleanup = undefined; });
 </script>
 
 <style>

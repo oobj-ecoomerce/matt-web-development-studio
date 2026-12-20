@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const how = [
+  ['Direct engineering access', 'You talk to the person doing the work. Straight answers on what is possible and what is worth doing.'],
+  ['Clear scope and next steps', 'We agree priorities up front and you see working changes as they happen.'],
+  ['Built to last', 'Code review, testing and careful releases, so changes to a live store do not break it.'],
+];
+---
+<Base title={`About | Ecommerce Agency on the Gold Coast | ${site.name}`} description="A Gold Coast ecommerce agency led by an engineer with a decade of ecommerce and a decade in large financial companies. WooCommerce contributor.">
+  <Header />
+
+  <main>
+    <section>
+      <div class="wrap about">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>Experienced engineers, close to the work.</h2>
+        </div>
+        <div class="bio">
+          <p>{site.name} is a Gold Coast agency for businesses that depend on their online store. We meet clients face to face across the Gold Coast, the hinterland and Brisbane, and work remotely with businesses anywhere in Australia, on projects of any size, from a single stubborn bug to a full replatform.</p>
+          <p>The work is led by <b>{site.founder}</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own, and has contributed code to WooCommerce itself. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
+          <p class="who"><b>{site.founder}</b><span>Founder</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <div class="head"><span class="eyebrow">Working together</span><h2>Clear from the first conversation</h2></div>
+        <div class="how">
+          {how.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Base>

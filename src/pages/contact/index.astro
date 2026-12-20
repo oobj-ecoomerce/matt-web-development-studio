@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { site } from '../../config';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formAction = site.formAction || `mailto:${site.email}`;
+---
+<Base title={`Contact | Ecommerce Developers Gold Coast & Brisbane | ${site.name}`} description="Tell us about your store and what is getting in the way. Face to face on the Gold Coast, hinterland and Brisbane, remote across Australia.">
+  <Header />
+
+  <main>
+    <section>
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <h2>Tell us what's getting in the way.</h2>
+            <p class="lead">Describe the store and the problem. You will hear back from the engineer who would do the work.</p>
+            <p class="direct">{site.email}{site.phone && <span> · {site.phone}</span>}</p>
+          </div>
+          <form data-astro-reload action={formAction} method="post" enctype={site.formAction ? undefined : 'text/plain'}>
+            <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name" /></div>
+            <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
+            <div><label for="p">Platform</label>
+              <select id="p" name="platform"><option>Not sure</option><option>Shopify</option><option>WooCommerce</option><option>Magento</option><option>BigCommerce</option><option>Other</option></select></div>
+            <div><label for="m">What do you need?</label><textarea id="m" name="message"></textarea></div>
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
