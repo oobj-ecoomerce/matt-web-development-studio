@@ -118,3 +118,7 @@ footer .foot{grid-template-columns:1.4fr .7fr 1fr}
 @media(max-width:700px){footer .foot{grid-template-columns:1fr}}
 footer .foot .copy{grid-column:1/-1;max-width:none}
 .hero.sub + section{padding-top:24px}
+.work.plain{display:block;margin-top:20px;padding:28px 32px}
+.work.plain:hover{box-shadow:none}
+.work.plain h3{font-size:1.3rem}
+.work.plain p{margin-bottom:0;max-width:62ch}
