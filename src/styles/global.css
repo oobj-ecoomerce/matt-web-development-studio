@@ -109,5 +109,3 @@ footer .foot{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:s
 @media(max-width:700px){footer .foot{grid-template-columns:1fr}}
 
 .plats.woo{margin-top:14px;border-top:0;padding-top:0}
-.credits{display:block;margin-top:6px;font-size:.82rem}
-.credits a{text-decoration:underline}
