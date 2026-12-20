@@ -2,18 +2,18 @@
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const rows = [
-  ['Shopify','Hosted','Launching fast with low maintenance','Wide app store, strong checkout, Afterpay and Zip built in','Monthly plan plus app and transaction fees'],
-  ['WooCommerce','WordPress','Full control, content-led shops, custom products','Unlimited flexibility and plugins; you own the stack','Hosting, plugins and upkeep (we can handle it)'],
-  ['BigCommerce','Hosted','Large catalogues, B2B and multi-channel selling','Lots of features built in, fewer paid apps','Monthly plan that scales with revenue'],
-  ['Magento','Self-hosted','Large or complex catalogues, custom B2B and multi-store setups','Extremely flexible and powerful, full control of the code','Higher hosting and development costs, built for bigger budgets'],
+const services = [
+  ['Migrations and replatforming', 'Move to Shopify, WooCommerce, Magento or BigCommerce without losing SEO, customers or order history.'],
+  ['Performance and Core Web Vitals', 'Faster pages, caching and cleaner themes, measured before and after.'],
+  ['Custom development', 'Themes, plugins and extensions built to your requirements, not bent around a template.'],
+  ['Integrations', 'Connect your store to accounting (Xero, MYOB), inventory, shipping, payments and ERP.'],
+  ['Audits and rescue', 'Broken checkout, plugin conflicts, security issues. We find the cause and fix it properly.'],
+  ['Ongoing engineering', 'A senior engineer on call for updates, improvements and the problems that come up.'],
 ];
-const faqs = [
-  ['Which platform should I choose?','It depends on your products, budget and how much you want to manage yourself. In a free chat we compare running costs, fees and growth limits, and recommend one, even if it is the cheaper option for us.'],
-  ['Can you move my existing store without hurting SEO?','Yes. We map every old URL to its new home, move products, customers and order history, and check rankings and redirects after launch.'],
-  ['Do you set up Afterpay, Zip and Australian shipping?','Yes. Payments, GST-inclusive pricing, and live shipping rates from carriers like Australia Post and Sendle are part of every build.'],
-  ['How much does a store cost?','We quote a fixed price after a short discovery call, so you know the full cost before we start. No hourly surprises.'],
-  ['Will I be able to edit the store myself?','Yes. We train your team and give you simple guides, and offer an ongoing care plan if you would rather hand it over.'],
+const how = [
+  ['Direct engineering access', 'You talk to the person doing the work. Straight answers on what is possible and what is worth doing.'],
+  ['Clear scope and next steps', 'We agree priorities up front and you see working changes as they happen.'],
+  ['Built to last', 'Code review, testing and careful releases, so changes to a live store do not break it.'],
 ];
 ---
 <Base>
@@ -24,12 +24,10 @@ const faqs = [
         Shopfront Studio
       </a>
       <nav aria-label="Main"><ul>
-        <li><a href="#why">What we do</a></li>
-        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a class="btn btn-primary" href="#contact">Get a free quote</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="btn btn-primary" href="#contact">Get in touch</a></li>
       </ul></nav>
     </div>
   </header>
@@ -37,97 +35,28 @@ const faqs = [
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">🇦🇺 Ecommerce developers for Australian small business</span>
-        <h1>Online stores that <span class="grad">sell more</span>, built right.</h1>
-        <p class="lead">We design, build and look after your online shop on Shopify, WooCommerce, Magento and BigCommerce, with Australian payments, shipping and GST sorted from day one.</p>
+        <h1>Ecommerce engineering for businesses that run on their store.</h1>
+        <p class="lead">We fix, speed up, integrate and extend online stores on Shopify, WooCommerce, Magento and BigCommerce. Senior engineers, direct access, for Australian businesses of any size.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="#contact">Start your store →</a>
-          <a class="btn btn-ghost" href="#platforms">Compare platforms</a>
-        </div>
-        <p class="trust"><span>✓ Fixed-price quotes</span><span>✓ Local Australian team</span><span>✓ Reply within 1 business day</span></p>
-
-        <div class="stage" aria-hidden="true">
-          <div class="float f1"><span class="dot">✓</span>Order #1042 paid with Afterpay</div>
-          <div class="float f2"><span class="dot">★</span>Checkout speed: 98 / 100</div>
-          <div class="win">
-            <div class="win-bar"><i></i><i></i><i></i><b>yourbrand.com.au</b></div>
-            <div class="shop">
-              <div class="shop-l">
-                <small>New season</small>
-                <h4>Everyday goods,<br/>made locally.</h4>
-                <span class="fake-btn">Shop the range</span>
-                <div class="prods">
-                  <div class="prod"><div></div><b>Linen tote</b><span>$49.00 AUD</span></div>
-                  <div class="prod"><div></div><b>Clay mug</b><span>$32.00 AUD</span></div>
-                  <div class="prod"><div></div><b>Beeswax wrap</b><span>$18.00 AUD</span></div>
-                </div>
-              </div>
-              <div class="shop-r">
-                <div class="kpis">
-                  <div class="kpi"><span>Revenue this month</span><b>$24,810</b><em>▲ 18.2%</em></div>
-                  <div class="kpi"><span>Conversion rate</span><b>3.4%</b><em>▲ 0.9 pts</em></div>
-                </div>
-                <div class="chart"><i style="height:35%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:88%"></i></div>
-                <div class="pay"><span>Afterpay</span><span>Zip</span><span>Apple Pay</span><span>PayPal</span><span>Sendle</span><span>Australia Post</span></div>
-              </div>
-            </div>
-          </div>
+          <a class="btn btn-primary" href="#contact">Tell us what you need</a>
+          <a class="btn btn-ghost" href="#work">See our work</a>
         </div>
       </div>
     </section>
 
-    <div class="strip">
+    <section id="services">
       <div class="wrap">
-        <p>We build on the platforms Australia shops on</p>
-        <div class="logos"><span>Shopify</span><span>WooCommerce</span><span>BigCommerce</span><span>Magento</span></div>
-      </div>
-    </div>
-
-    <section id="why">
-      <div class="wrap">
-        <div class="head">
-          <span class="eyebrow">What we do</span>
-          <h2>Everything your store needs to sell in Australia.</h2>
-          <p>One team for design, build, payments, shipping and the details overseas templates get wrong.</p>
+        <div class="head"><span class="eyebrow">Services</span><h2>What we do</h2></div>
+        <div class="list">
+          {services.map(([t, d], i) => <div class="item"><span class="n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>)}
         </div>
-        <div class="bento">
-          <div class="tile t-a">
-            <div class="t-ico">🛍️</div>
-            <h3>Custom store design and build</h3>
-            <p>Fast, mobile-first shops that match your brand and make buying easy, from product import to launch day.</p>
-            <div class="chips"><span>Design</span><span>Product import</span><span>SEO setup</span><span>Launch</span></div>
-          </div>
-          <div class="tile t-b"><div class="t-ico">💳</div><h3>Local payments</h3><p>Afterpay, Zip, Stripe, PayPal, Apple Pay and Google Pay, tuned for AUD.</p></div>
-          <div class="tile t-c"><div class="t-ico">📦</div><h3>Australian shipping</h3><p>Live rates from Australia Post, Sendle and StarTrack, plus label printing and tracking.</p></div>
-          <div class="tile t-d"><div class="t-ico">🧾</div><h3>GST and accounting</h3><p>GST-inclusive pricing, tax invoices and sales syncing to Xero or MYOB.</p></div>
-          <div class="tile t-e"><div class="t-ico">🔄</div><h3>Migrations</h3><p>Move platforms without losing SEO, customers or order history.</p></div>
-          <div class="tile t-f"><div class="t-ico">🛠️</div><div><h3>Fixes and care plans</h3><p>Slow pages, broken checkouts, updates and backups, with one person to call.</p></div></div>
-        </div>
+        <p class="plats"><b>Platforms:</b> Shopify · WooCommerce · Magento · BigCommerce. Already on Squarespace, Wix or an older platform like Zen Cart? We migrate stores that have outgrown them.</p>
       </div>
     </section>
 
-    <section class="compare" id="platforms">
+    <section id="work" class="alt">
       <div class="wrap">
-        <div class="head">
-          <span class="eyebrow">Platforms</span>
-          <h2>The right platform for your business.</h2>
-          <p>An honest side-by-side of the platforms most Australian small businesses use.</p>
-        </div>
-        <div class="tbl">
-          <table>
-            <thead><tr><th>Platform</th><th>Best for</th><th>Strengths</th><th>Running costs</th></tr></thead>
-            <tbody>
-              {rows.map(r => <tr><td>{r[0]}<br/><span class="pill">{r[1]}</span></td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}
-            </tbody>
-          </table>
-        </div>
-        <p class="note">Already on Squarespace, Wix or an older platform like Zen Cart? We migrate stores that have outgrown them. Plans and fees change, so we confirm current pricing in your quote.</p>
-      </div>
-    </section>
-
-    <section id="work" style="padding-top:0">
-      <div class="wrap">
-        <div class="head"><span class="eyebrow">Our work</span><h2>Built for real Australian shops.</h2></div>
+        <div class="head"><span class="eyebrow">Work</span><h2>Built for real Australian shops</h2></div>
         <a class="work" href="https://outofbody.com.au" target="_blank" rel="noopener">
           <img src={`${base}/work-outofbody.jpg`} alt="Out of Body Jewellery online store homepage" width="1280" height="800" loading="lazy" />
           <div>
@@ -137,72 +66,51 @@ const faqs = [
             <span class="more">Visit the store →</span>
           </div>
         </a>
+        <a class="proof" href="https://www.freelancer.in/u/mattmarillac" target="_blank" rel="noopener">
+          <b>5.0 ★★★★★</b> on Freelancer · 6 reviews · 100% on time, 100% on budget
+        </a>
       </div>
     </section>
 
-    <section id="reviews" style="padding:0 0 8px">
-      <div class="wrap">
-        <div class="rev">
-          <a class="score" href="https://www.freelancer.in/u/mattmarillac" target="_blank" rel="noopener">
-            <b>5.0 <span aria-hidden="true">★★★★★</span></b>
-            <span>6 reviews on Freelancer</span>
-            <span>100% on time · 100% on budget</span>
-          </a>
-          <blockquote>“Lightning fast results! We were super impressed with his quick turnaround and great communication throughout the process.”<cite>Freelancer client, WordPress online store</cite></blockquote>
-          <blockquote>“Outstanding freelancer who works really, really quickly!”<cite>Freelancer client, repeat customer</cite></blockquote>
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <span class="eyebrow">About</span>
+          <h2>Experienced engineers, close to the work.</h2>
+        </div>
+        <div class="bio">
+          <p>Shopfront Studio is an agency for businesses that depend on their online store. We take on projects of any size, from a single stubborn bug to a full replatform.</p>
+          <p>The work is led by <b>Matthew de Marillac</b>, who has spent over a decade building, fixing and running ecommerce stores, including one of his own. He has also spent a decade as a software engineer in large financial companies, which is where the habits of careful releases, testing and security come from.</p>
+          <p class="who"><b>Matthew de Marillac</b><span>Founder</span></p>
         </div>
       </div>
     </section>
 
-    <section id="process">
+    <section class="alt">
       <div class="wrap">
-        <div class="head">
-          <span class="eyebrow">How it works</span>
-          <h2>From first chat to first sale.</h2>
-        </div>
-        <div class="steps">
-          <div class="step"><div class="n">1</div><h3>Discovery call</h3><p>We learn your products, customers and goals. Free, 30 minutes.</p></div>
-          <div class="step"><div class="n">2</div><h3>Fixed-price plan</h3><p>A clear scope, platform recommendation and timeline.</p></div>
-          <div class="step"><div class="n">3</div><h3>Build and preview</h3><p>Watch it come together on a private link, with weekly updates.</p></div>
-          <div class="step"><div class="n">4</div><h3>Launch and grow</h3><p>We launch, train your team, then keep improving results.</p></div>
+        <div class="head"><span class="eyebrow">Working together</span><h2>Clear from the first conversation</h2></div>
+        <div class="how">
+          {how.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
         </div>
       </div>
     </section>
 
-    <div class="stats">
-      <div class="wrap row">
-        <div><b>4</b><span>major platforms, one team</span></div>
-        <div><b>AUD</b><span>pricing and GST ready</span></div>
-        <div><b>Fixed</b><span>price, no surprises</span></div>
-        <div><b>1 day</b><span>typical reply time</span></div>
-      </div>
-    </div>
-
-    <section id="faq">
+    <section id="contact">
       <div class="wrap">
-        <div class="head"><span class="eyebrow">FAQ</span><h2>Questions we hear a lot.</h2></div>
-        <div class="faq">
-          {faqs.map(f => <details><summary>{f[0]}</summary><p>{f[1]}</p></details>)}
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" style="padding-top:0">
-      <div class="wrap">
-        <div class="cta-box">
+        <div class="contact">
           <div>
-            <h2>Let's build your store.</h2>
-            <p class="lead">Tell us about your business and we will reply within one business day with next steps.</p>
-            <ul><li>Free 30 minute discovery call</li><li>Honest platform advice</li><li>Fixed-price quote</li></ul>
+            <h2>Tell us what's getting in the way.</h2>
+            <p class="lead">Describe the store and the problem. You will hear back from the engineer who would do the work.</p>
+            <p class="direct">hello@example.com.au</p>
           </div>
           <!-- Replace the action with your Formspree / Web3Forms / Netlify endpoint. -->
           <form action="mailto:hello@example.com.au" method="post" enctype="text/plain">
-            <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name" /></div>
+            <div><label for="n">Name</label><input id="n" name="name" required autocomplete="name" /></div>
             <div><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email" /></div>
             <div><label for="p">Platform</label>
-              <select id="p" name="platform"><option>Not sure yet</option><option>Shopify</option><option>WooCommerce</option><option>BigCommerce</option><option>Magento</option><option>Other / moving off Squarespace, Wix or Zen Cart</option></select></div>
+              <select id="p" name="platform"><option>Not sure</option><option>Shopify</option><option>WooCommerce</option><option>Magento</option><option>BigCommerce</option><option>Other</option></select></div>
             <div><label for="m">What do you need?</label><textarea id="m" name="message"></textarea></div>
-            <button class="btn btn-primary" type="submit">Send enquiry</button>
+            <button class="btn btn-primary" type="submit">Send</button>
           </form>
         </div>
       </div>
@@ -211,7 +119,7 @@ const faqs = [
 
   <footer>
     <div class="wrap">
-      <span>© {new Date().getFullYear()} Shopfront Studio. Proudly Australian.</span>
+      <span>© {new Date().getFullYear()} Shopfront Studio</span>
       <span>hello@example.com.au</span>
     </div>
   </footer>
