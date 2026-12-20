@@ -1,0 +1,33 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="vband" aria-hidden="true">
+  <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" data-poster={`${base}/hero-poster.webp`} data-vband>
+    <source src={`${base}/hero-loop.mp4`} type="video/mp4" />
+    <source src={`${base}/hero-loop.webm`} type="video/webm" />
+  </video>
+</div>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-vband]');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const conn = (navigator as any).connection;
+  const saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  if (v) {
+    // Fetch the poster shortly before the band scrolls into view.
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { v.poster = v.dataset.poster || ''; obs.disconnect(); }
+    }, { rootMargin: '600px' }).observe(v);
+  }
+  if (v && !calm && !saver) {
+    // Only download and play while the band is on screen.
+    new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
+    }, { threshold: 0.15 }).observe(v);
+  }
+</script>
+
+<style>
+  .vband{position:relative;height:clamp(320px,44vw,620px);overflow:hidden;background:#2a2147}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+</style>
