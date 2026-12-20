@@ -157,3 +157,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .work .more{font-weight:600;color:var(--brand)}
 @media(max-width:860px){.work{grid-template-columns:1fr;gap:20px}}
 section[id],main{scroll-margin-top:84px}
+
+.rev{display:grid;grid-template-columns:.9fr 1.2fr 1fr;gap:18px}
+.rev .score,.rev blockquote{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.rev .score{text-decoration:none;background:var(--ink);color:#aab1c9;border-color:var(--ink)}
+.rev .score b{color:#fff;font-size:2rem;letter-spacing:-.03em}
+.rev .score b span{color:#ffc247;font-size:1rem;letter-spacing:2px}
+.rev blockquote{font-size:1.02rem;color:var(--ink);font-weight:500}
+.rev cite{font-style:normal;font-size:.85rem;color:var(--muted);font-weight:400;margin-top:8px}
+@media(max-width:900px){.rev{grid-template-columns:1fr}}
